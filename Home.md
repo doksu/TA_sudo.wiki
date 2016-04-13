@@ -35,7 +35,7 @@ Version 0.1.x of TA_sudo is compatible with:
 
 ##### Fixed issues
 
-Version 0.1.2 of TA_netfilter fixes the following issues:
+Version 0.1.2 of TA_sudo fixes the following issues:
 
 - Added app icon
 - Updated app description
@@ -75,7 +75,7 @@ The approach of using a sudo sourcetype is also advantageous because it prevents
 
 ### Configuration
 
-No configuration is required, however it's recommended to start logging sudo events to their own file (i.e. /var/log/sudo - please see the sudo man page for instructions on how to do this) and ingest that with an inputs.conf monitor stanza, explicitly specifying the sourcetype of "sudo". For backwards compatibility, you could add the following local configs to the TA\_sudo app (keeping in mind the issues raised above):
+No configuration is required, however it's recommended to start logging sudo events to their own file (i.e. /var/log/sudo - please see the sudo man page for instructions on how to do this) and ingest that with an inputs.conf monitor stanza, explicitly specifying the sourcetype of "sudo". For backwards compatibility with sudo events already indexed using the syslog or linux_secure sourcetypes, you could add the following local configs to the TA\_sudo app (keeping in mind the issues raised above):
 
     _eventtypes.conf:_
 
