@@ -77,18 +77,18 @@ The approach of using a sudo sourcetype is also advantageous because it prevents
 
 No configuration is required, however it's recommended to start logging sudo events to their own file (i.e. /var/log/sudo - please see the sudo man page for instructions on how to do this) and ingest that with an inputs.conf monitor stanza, explicitly specifying the sourcetype of "sudo". For backwards compatibility with sudo events already indexed using the syslog or linux_secure sourcetypes, you could add the following local configs to the TA\_sudo app (keeping in mind the issues raised above):
 
-    _eventtypes.conf:_
+    eventtypes.conf:
 
         [syslog_sudo_event]
         search = index=yourindex sourcetype=linux_secure OR sourcetype=syslog TERM("sudo")
 
-    _tags.conf:_
+    tags.conf:
 
         [eventtype=syslog_sudo_event]
         authentication = enabled
         privileged = enabled
 
-    _props.conf:_
+    props.conf:
     
         [linux_secure]
         FIELDALIAS-ls_sudo_user = USER AS user
