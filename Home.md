@@ -30,7 +30,7 @@ Version 0.1.x of TA_sudo is compatible with:
 | --- | --- |
 | CIM | 4.0+ |
 | Platforms | Platform independent |
-| Vendor Products | Linux Kernel |
+| Vendor Products | Sudo |
 | Lookup file changes | None |
 
 ##### Fixed issues
