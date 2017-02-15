@@ -107,3 +107,13 @@ No configuration is required, however it's recommended to start logging sudo eve
         REPORT-syslog_sudo_src_user_action = sudo_src_user_action
         REPORT-syslog_sudo_command = sudo_command
         EVAL-action = case(searchmatch("sudo"),if(isnull(vendor_action),"success","failure"))
+
+#### Enterprise Security
+
+When Enterprise Security is installed in the same search environment as other apps, it automatically modifies their metadata (specifically, it adds 'import' - please see [here](http://docs.splunk.com/Documentation/ES/latest/Install/InstallTechnologyAdd-ons#Use_the_Update_ES_modular_input) for more information). This can cause apps to not "see" the search-time artefacts (such as lookups) of other apps.
+
+If using the app in the same search environment as ES, the app import regex needs to be changed to support TAs that use the underscore naming convention. Please modify SplunkEnterpriseSecuritySuite/local/inputs.conf to include:
+
+    [app_imports_update://update_es]
+    disabled = 0
+    app_regex = (appsbrowser)|(search)|([ST]A[-_].*)|(Splunk_[ST]A_.*)|(DA-ESS-.*)|(Splunk_DA-ESS_.*)
